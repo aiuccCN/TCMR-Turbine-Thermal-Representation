@@ -1,0 +1,110 @@
+{
+  "project": "TCMR-Turbine-Thermal-Representation",
+  "method": "Thermal-response-constrained Motif Representation (TCMR)",
+  "data_governance": {
+    "input_hold_convention": "native_breakpoint_zero_order_hold",
+    "output_scoring_convention": "native_stored_archive_timestamps_only",
+    "time_unit": "min",
+    "amplitude_scale": "recorded_archive_scale",
+    "state_reset_across_stages_or_months": false
+  },
+  "coding_hyperparameters": {
+    "dictionary_method": "PAM_actual_waveform_medoids",
+    "dictionary_size_K": 16,
+    "max_active_motifs_s_max": 4,
+    "support_selection": "OMP",
+    "window_length_L_min": 170.0,
+    "grid_step_min": 0.25,
+    "grid_nodes_N": 680,
+    "input_grid_min": [0.0, 169.75],
+    "response_grid_min": [0.25, 170.0],
+    "joint_response_weight_lambda": 100.0,
+    "channel_weighting": [0.5, 0.5],
+    "qp_solver": "exact_16_active_set_KKT_enumeration_with_OMP_fallback",
+    "attribution_margin_epsilon": 1e-08
+  },
+  "operating_stage_thresholds_recorded_scale": {
+    "resolution_min": 1.0,
+    "steam_on": {
+      "ip_governing_valves_min": 80.0,
+      "hp_inlet_pressure_min": 50.0,
+      "ip_inlet_pressure_min": 10.0
+    },
+    "low_valve_pressure_shutoff": {
+      "ip_governing_valves_max": 10.0,
+      "hp_inlet_pressure_max": 5.0,
+      "ip_inlet_pressure_max": 2.0
+    },
+    "transition_routing": "steam_on_branch_when_all_six_tags_valid"
+  },
+  "steam_on_reference_kernels": {
+    "input_center_mu": 299.0249,
+    "upper_casing": {
+      "tau_min": 22.7292,
+      "gain_K": 0.9941,
+      "equilibrium_intercept_B0": 285.6023
+    },
+    "lower_casing": {
+      "tau_min": 27.5536,
+      "gain_K": 0.9857,
+      "equilibrium_intercept_B0": 283.1679
+    }
+  },
+  "staged_slow_state_model_M4": {
+    "estimation_zone_utc_local": {
+      "start": "2017-05-12T22:59:00",
+      "end_exclusive": "2017-05-19T22:59:00",
+      "raw_observations_upper": 23,
+      "raw_observations_lower": 22
+    },
+    "logarithmic_grid_search": {
+      "tau_range_min": [1.0, 28800.0],
+      "grid_points": 161,
+      "ordered_pairs_scanned": 13041,
+      "local_refinement": "SLSQP"
+    },
+    "best_fit_shutoff_parameters": {
+      "upper_casing": {
+        "tau_f_min": 112.9019,
+        "tau_s_min": 1312.8660,
+        "B_recorded_scale": 297.0211,
+        "K_f": 0.6238,
+        "K_s": 0.3989
+      },
+      "lower_casing": {
+        "tau_f_min": 71.4692,
+        "tau_s_min": 1089.8197,
+        "B_recorded_scale": 290.4446,
+        "K_f": 0.8316,
+        "K_s": 0.1646
+      }
+    },
+    "acceptable_parameter_sets_Theta": {
+      "upper_casing": {
+        "april_residual_sd_sigma": 0.4068,
+        "mse_ceiling": 3.3782,
+        "retained_distinct_tuples": 60
+      },
+      "lower_casing": {
+        "april_residual_sd_sigma": 0.7642,
+        "mse_ceiling": 5.4902,
+        "retained_distinct_tuples": 1056
+      }
+    }
+  },
+  "evaluation_protocol": {
+    "total_coded_windows": 2001,
+    "april_modeling_windows": 599,
+    "post_modeling_evaluation_windows": {
+      "total": 1402,
+      "steam_on": 1224,
+      "pure_low_valve_pressure": 171,
+      "stage_switching": 7
+    },
+    "equivalent_code_candidate_pool_size": 2518,
+    "controlled_benchmark_configurations": {
+      "standard_identifiable": 54,
+      "stress_unidentifiable": 10
+    }
+  }
+}
